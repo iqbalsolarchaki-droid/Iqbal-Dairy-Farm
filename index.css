@@ -1,0 +1,12 @@
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white !important;
+  }
+  #printable-report, #animal-lactation-report, #full-herd-report, #breeding-history-report, #breeding-alerts-report {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+}
