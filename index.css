@@ -1,12 +1,108 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'Jameel Noori Nastaleeq';
+  src: local('Jameel Noori Nastaleeq'), local('JameelNooriNastaleeq');
+  font-weight: normal;
+  font-style: normal;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.urdu-text {
+  font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', system-ui, sans-serif;
+  line-height: 1.8;
+  font-size: 1.25rem;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+.text-white-force {
+  color: #ffffff !important;
+}
+
+input, select, textarea,
+input *, select *, textarea *,
+input.text-white-force, select.text-white-force, textarea.text-white-force,
+[type="text"], [type="number"], [type="password"], [type="email"], [type="search"], [type="tel"], [type="url"] {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2) !important;
+}
+
+input.bg-blue-900, select.bg-blue-900, textarea.bg-blue-900,
+input.bg-\[\#0a192f\], select.bg-\[\#0a192f\], textarea.bg-\[\#0a192f\],
+input.bg-\[\#112240\], select.bg-\[\#112240\], textarea.bg-\[\#112240\] {
+  caret-color: #000000 !important;
+}
+
+input::placeholder, select::placeholder, textarea::placeholder {
+  color: #6b7280 !important;
+}
+
+/* Print Utilities */
 @media print {
   .no-print {
     display: none !important;
   }
-  body {
-    background: white !important;
+  
+  body, *, p, span, div, h1, h2, h3, h4, h5, h6, th, td {
+    color: #000000 !important;
   }
-  #printable-report, #animal-lactation-report, #full-herd-report, #breeding-history-report, #breeding-alerts-report {
-    padding: 0 !important;
-    margin: 0 !important;
+
+  /* Override any specific classes that might try to force white text */
+  .text-white-force,
+  [class*="text-"] {
+    color: #000000 !important;
+  }
+
+  /* Remove dark backgrounds to ensure text is visible when printed */
+  body {
+    background-color: #ffffff !important;
+  }
+
+  .bg-\[\#112240\], .bg-\[\#0a192f\],
+  .dark\:bg-\[\#112240\], .dark\:bg-\[\#0a192f\],
+  .bg-blue-900\/20, .bg-blue-900\/30,
+  .bg-gray-800, .bg-gray-900 {
+    background-color: transparent !important;
+    border-color: #e5e7eb !important;
+  }
+
+  th, td {
+    border-color: #000000 !important;
+  }
+  
+  .print-page {
+    page-break-after: always;
   }
 }
